@@ -1,0 +1,18 @@
+name = "anon-telegram-bot"
+main = "index.ts"
+compatibility_date = "2026-01-01"
+
+# Non-secret config. OWNER_ID is your numeric Telegram user ID — see
+# README for how to find it. If you'd rather not commit it, remove this
+# block and set it with `wrangler secret put OWNER_ID` instead (then
+# reference it the same way in code; secrets and vars are both read from
+# `env`).
+[vars]
+OWNER_ID = "ownerid"
+
+# Created with: wrangler d1 create anon-telegram-bot-db
+# Then paste the resulting database_id below.
+[[d1_databases]]
+binding = "DB"
+database_name = "anon-telegram-bot-db"
+database_id = "dbid"

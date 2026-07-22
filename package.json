@@ -1,0 +1,20 @@
+{
+  "name": "anon-telegram-bot-cfworkers",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:migrate:local": "wrangler d1 execute anon-telegram-bot-db --local --file=./schema.sql",
+    "db:migrate:remote": "wrangler d1 execute anon-telegram-bot-db --remote --file=./schema.sql",
+    "db:migrate:features:local": "wrangler d1 execute anon-telegram-bot-db --local --file=./migrations/0002_features.sql",
+    "db:migrate:features:remote": "wrangler d1 execute anon-telegram-bot-db --remote --file=./migrations/0002_features.sql",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "latest",
+    "typescript": "latest",
+    "wrangler": "latest"
+  }
+}
